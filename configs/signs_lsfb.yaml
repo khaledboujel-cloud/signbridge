@@ -1,0 +1,36 @@
+# LSFB-ISOL is French Belgian Sign Language, not LSF of France.
+# Official folds are signer-disjoint: train=3,4; val=2; test=0,1.
+data:
+  root: data/lsfb
+  labels: configs/labels_lsfb30.json
+  cache: data/lsfb/features
+  seq_len: 32
+  use_z: true
+  augment:
+    rotation_deg: 10.0
+    scale_range: 0.10
+    noise_std: 0.01
+    speed_min: 0.85
+    speed_max: 1.15
+    mirror: false
+
+model:
+  d_model: 96
+  n_layers: 2
+  n_heads: 4
+  ff_dim: 192
+  dropout: 0.15
+
+train:
+  seed: 42
+  batch_size: 64
+  epochs: 24
+  lr: 0.001
+  weight_decay: 0.01
+  label_smoothing: 0.05
+  patience: 6
+  num_threads: 4
+  baseline: false
+
+eval:
+  robustness: true

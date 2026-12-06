@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded data: never commit LSFB clips, videos or caches
+data/
+*.npy
+*.npz
+*.mp4
+*.avi
+*.mov
+*.webm
+*.gif.raw
+
+# MediaPipe task bundle (14 MB, downloaded by the demo)
+models/*.task
+models/*.onnx
+models/*.tflite
+
+# Optional local logs/checkpoints
+download.log
+.venv-setup.log
+*.log
+
+# Local experiment output not intended for the report
+reports/scratch/

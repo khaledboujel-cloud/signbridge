@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signbridge"
+version = "0.1.0"
+description = "Real-time LSFB alphabet and isolated-sign recognition with honest evaluation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Khaled Boujel", email = "khaledboujel@gmail.com" }]
+keywords = ["sign-language", "lsfb", "mediapipe", "pytorch", "accessibility"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.1,<4",
+  "requests>=2.31,<3",
+  "PyYAML>=6.0,<7",
+  "torch>=2.3,<3",
+  "mediapipe>=0.10,<2",
+  "opencv-python>=4.9,<6",
+  "Pillow>=10,<14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+tts = ["pyttsx3>=2.90"]
+browser = ["gradio>=5,<7"]
+
+[project.scripts]
+signbridge = "signbridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+signbridge = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

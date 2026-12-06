@@ -1,0 +1,53 @@
+{
+  "dataset": "LSFB-ISOL",
+  "variant": "LSFB (Belgian French Sign Language), not LSF France",
+  "source": "https://lsfb.info.unamur.be/",
+  "documentation": "https://lsfb-team.github.io/lsfb-dataset/",
+  "license": "CC BY-NC-SA 4.0",
+  "citation": "Meurant (2015), LSFB Corpus, University of Namur",
+  "metadata": {
+    "clips": 120739,
+    "signers": 99,
+    "file": "data/lsfb/instances.csv (not committed)"
+  },
+  "selected_labels": 30,
+  "labels_file": "configs/labels_lsfb30.json",
+  "labels_sha256": "e72f108074b4b20ed153beaf69ccb9d98da4de29731822c2e9f2675d3181a469",
+  "split_folds": {
+    "train": [
+      3,
+      4
+    ],
+    "val": [
+      2
+    ],
+    "test": [
+      0,
+      1
+    ]
+  },
+  "feature_config": {
+    "seq_len": 32,
+    "use_z": true,
+    "features_per_frame": 173,
+    "normalization": "mid-shoulder translation, shoulder-width scale, left/right presence masks"
+  },
+  "splits": {
+    "train": {
+      "clips": 11467,
+      "signers": 40,
+      "classes": 30
+    },
+    "val": {
+      "clips": 6609,
+      "signers": 19,
+      "classes": 30
+    },
+    "test": {
+      "clips": 14476,
+      "signers": 40,
+      "classes": 30
+    }
+  },
+  "artifact_policy": "No videos, raw keypoints or dataset files are committed. data/ is ignored; the downloader requires --accept-license."
+}
