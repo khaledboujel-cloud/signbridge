@@ -25,6 +25,21 @@ when it is measured on signers the model never saw.
   and external evaluation clearly labelled.
 - No dataset, video, face image or large task model is committed.
 
+## Palier status
+
+| Palier | Status in v0.1 | Evidence |
+| --- | --- | --- |
+| 1. Alphabet | External LSF (France) baseline wired into the demo; **not retrained by SignBridge** | [alphabet attribution](assets/alphabet/ATTRIBUTION.md) |
+| 2. Isolated signs | 30 LSFB signs, signer-disjoint test evaluation | [held-out report](reports/eval_signs.md) |
+| 3. Continuous signing (CSLR) | **Not implemented** | Roadmap only |
+| 4. Video-to-text translation | **Not implemented** | Roadmap only |
+| 5. Real-time + TTS | Local OpenCV demo and optional TTS implemented; no camera field study | [demo section](#3-webcam-demo) |
+| Reverse (text -> signs) | **Not implemented** | Out of scope for v0.1 |
+
+This table is intentionally blunt: the repository does not claim a complete
+sign-language translator. The measured milestone is palier 2, plus a separate
+external alphabet baseline.
+
 ## Results
 
 <!-- RESULTS_START -->
@@ -142,6 +157,10 @@ a GUI:
 signbridge demo --mode signs --video path/to/video.mp4 --no-window \
   --save reports/demo.mp4
 ```
+
+The sign window is 32 frames; a recorded clip shorter than that will not emit
+a prediction. This is a property of the sliding-window demo, not a trained
+classifier output.
 
 ## How it works
 
