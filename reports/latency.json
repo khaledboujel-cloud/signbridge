@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "environment": "local Windows CPU, PyTorch 4 threads, no GPU",
+  "measurements": {
+    "sign_session_normalize_and_forward_ms_mean": 1.13,
+    "mediapipe_holistic_blank_frame_ms_mean": 10.55
+  },
+  "runs": {
+    "sign_session": 30,
+    "mediapipe": 5
+  },
+  "method": "Warm-up followed by repeated SignSession.push on a held-out 32-frame LSFB clip; blank 640x480 frame passed through HolisticDetector. Timings use time.perf_counter().",
+  "limitations": "The detector timing used a blank frame without a hand, and camera capture, drawing, smoothing and display were not included. This is a component benchmark, not a real webcam latency study."
+}

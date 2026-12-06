@@ -74,6 +74,20 @@ before quoting the headline number.
 
 These probes are label-preserving perturbations of held-out pose clips. They
 are **not** a webcam, lighting, skin-tone or clothing study.
+
+### Local component latency
+
+Measured on local Windows CPU with 4 PyTorch threads (details in
+[reports/latency.json](reports/latency.json)):
+
+| Stage | Mean |
+| --- | ---: |
+| MediaPipe Holistic, blank 640x480 frame | 10.6 ms |
+| `SignSession` normalize + model forward | 1.1 ms |
+
+This is a component benchmark, not a camera-to-screen latency measurement.
+The detector timing used a frame with no hand, and capture/drawing/display are
+not included. The <500 ms target is therefore **not claimed** as measured.
 <!-- RESULTS_END -->
 
 The alphabet numbers below are **the external authors' numbers**, not a

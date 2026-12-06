@@ -25,6 +25,9 @@
   92.9% top-5, 0.699 macro F1, with per-signer and robustness breakdowns.
 - Flattened-MLP ablation on the same protocol: 69.1% top-1, 92.1% top-5 and
   0.649 macro F1, documenting the value of the temporal encoder.
+- Local component latency: 1.1 ms for `SignSession` normalize + forward and
+  10.6 ms for a blank MediaPipe frame; camera-to-screen latency remains
+  unmeasured.
 
 ### Explicitly not claimed
 
