@@ -265,4 +265,7 @@ need a webcam. The data download and training commands are documented above.
   subset, label hash and signer counts used for the reported numbers.
 - The checkpoint stores the full config, labels, dataset name and input
   dimensions; evaluation refuses a checkpoint with the wrong format.
-- Data itself is referenced by URL and checksummed metadata, never committed.
+- Checkpoint hashes are in `models/CHECKPOINTS.sha256` (run
+  `cd models && sha256sum -c CHECKPOINTS.sha256`).
+- Data itself is referenced by URL and the committed data manifest; raw files
+  are never committed.
