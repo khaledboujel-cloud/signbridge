@@ -37,10 +37,10 @@ when it is measured on signers the model never saw.
 
 The test split has **14,476 clips from 40 signers**, none of them seen in
 training or validation. Each checkpoint was selected on validation fold 2
-(Transformer: epoch 18, 72.6% top-1; MLP: epoch 24, 68.4%); the test set was
-then used once per model. The test scores are close to validation (73.3% vs
-72.6% for the Transformer), which is the useful part of the check: there is no
-hidden test-set tuning to report. The temporal model is **4.2 points** better
+(Transformer: epoch 18, 72.6% top-1; MLP: epoch 24, 68.4%); the test split was
+not used for model selection and is reported once per checkpoint. The test
+scores are close to validation (73.3% vs 72.6% for the Transformer), which is
+the useful part of the check: there is no hidden test-set tuning to report. The temporal model is **4.2 points** better
 in top-1 and 5.0 points better in macro F1 than the flattened ablation.
 
 **The aggregate hides a lot.** Per-signer top-1 ranges from **29.9% (S094) to
@@ -171,8 +171,8 @@ webcam frame
 - Train: official folds 3+4; validation: fold 2; test: folds 0+1.
 - The folds are signer-disjoint. `assert_signer_disjoint` runs during cache
   preparation and fails on leakage.
-- The test set is used once for the final report; validation selects the best
-  epoch.
+- The test set is not used for model selection; validation selects the best
+  epoch and the held-out split is the final report.
 - Macro F1 and per-signer scores are reported because aggregate accuracy can
   hide a signer or a class that fails.
 - Robustness probes are synthetic and label-preserving: rotation, scale,
