@@ -7,7 +7,8 @@ __pycache__/
 .ruff_cache/
 
 # Downloaded data: never commit LSFB clips, videos or caches
-data/
+# Leading slash: only the project's top-level data directory, not src/signbridge/data/.
+/data/
 *.npy
 *.npz
 *.mp4
