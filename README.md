@@ -219,9 +219,8 @@ versions of French. A 30-class classifier is not a translator.
   separate modes.
 - **External alphabet model**: we did not train or re-evaluate it, and its
   training hand points are not public.
-- **No dashboard**; the reports and journal-style artifacts are the monitoring
-  surface for this milestone.
-- **No sub-agent orchestration**; this is a single real-time recogniser.
+- **No hosted service or dashboard**; the demo runs locally and the generated
+  reports are the only monitoring surface for this milestone.
 
 The honest next milestone is a Deaf-led data and error review, then a
 continuous-signing corpus (LSFB-CONT) and a two-stage gloss-to-French model
